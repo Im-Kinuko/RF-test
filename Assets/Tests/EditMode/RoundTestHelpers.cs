@@ -19,7 +19,6 @@ namespace StressTest.Tests
             Session.Poll(0.1);
             var config = new RoundConfig(gapMs, n, sets, baseSpeed, bootSpeed ?? baseSpeed)
             {
-                IgnoredWarmupPresses = 0, // 多補的那一下另有專門測試
                 Mode = mode
             };
             Round = new TestRound(Session, config, "R1", log);

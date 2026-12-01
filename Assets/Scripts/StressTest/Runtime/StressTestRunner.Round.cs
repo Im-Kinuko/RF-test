@@ -93,7 +93,7 @@ namespace StressTest.Runtime
 
                 case RoundState.WarmingUp:
                     var direction = r.WarmupDirection == SingleCommand.Down ? "減速" : "加速";
-                    GUILayout.Label($"預熱{direction}：{r.WarmupSent}／{r.WarmupTarget}", _huge);
+                    GUILayout.Label($"預熱{direction}：{r.WarmupDone}／{r.WarmupTarget}", _huge);
                     GUILayout.Label($"每秒一次，把速度帶到 {r.Config.BaseSpeed:F1} km/h。不計分。", _body);
                     break;
 

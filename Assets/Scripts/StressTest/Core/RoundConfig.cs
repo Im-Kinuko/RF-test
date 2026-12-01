@@ -40,21 +40,8 @@ namespace StressTest.Core
         /// <summary>跑步機開機速度（km/h）。XTERRA DT168 開機即為 1.0，也是最低速度。</summary>
         public double BootSpeed { get; }
 
-        /// <summary>
-        /// 啟動後跑步機不會反應的預熱按壓次數。實機上啟動後的 10 次加速只走到 1.9，
-        /// 少了 1 次，所以預設多補 1 次。
-        /// </summary>
-        public int IgnoredWarmupPresses { get; set; } = 1;
-
-        /// <summary>預熱加速次數：開機速度到起點速度的格數，再加上跑步機不反應的次數。不需預熱時為 0。</summary>
-        public int WarmupCount
-        {
-            get
-            {
-                var steps = (int)Math.Round((BaseSpeed - BootSpeed) / SegmentRun.SpeedStep);
-                return steps > 0 ? steps + IgnoredWarmupPresses : 0;
-            }
-        }
+        /// <summary>預熱加速次數：開機速度到起點速度的格數。</summary>
+        public int WarmupCount => (int)Math.Round((BaseSpeed - BootSpeed) / SegmentRun.SpeedStep);
 
         public double StartCountdownSeconds { get; set; } = 5.0;
         public double WarmupIntervalSeconds { get; set; } = 1.0;
